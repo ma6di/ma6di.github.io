@@ -238,6 +238,31 @@ section { padding: 46px 0; }
 .feature:hover .yarn { animation-play-state: running; }
 @keyframes roll { 0%,100% { transform: translateX(0) rotate(0); } 50% { transform: translateX(-60px) rotate(-360deg); } }
 
+/* Receipt Ledger */
+.feature.ledger { background: #dcefe9; border: 1px solid #b9ddd3; }
+.ledger .feature-text h3 { font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: -1.5px; }
+.ledger .feature-icon { display: grid; place-items: center; font-size: 1.9rem; background: #1b1f1d; }
+.ledger .feature-tagline mark { background: #2bb3a3; color: white; padding: 0 6px; border-radius: 4px; }
+.ledger .tag { background: rgba(255,255,255,.7); }
+.ledger .phone { aspect-ratio: 1170 / 2005; border-color: #1b1f1d; background: #1b1f1d; }
+.ledger .phones::before { content: ''; position: absolute; width: 360px; height: 360px; border-radius: 50%; left: 50%; top: 50%; margin: -180px 0 0 -180px; background: radial-gradient(circle, #a7ddd3 0%, transparent 70%); }
+.ledger .phones .p1 { top: 70px; transform: translateX(40px); }
+.ledger .phones .p3 { top: 100px; transform: translateX(150px) rotate(8deg) scale(.88); }
+.feature.ledger:hover .phones .p1 { transform: translateX(40px) translateY(-14px); }
+.feature.ledger:hover .phones .p3 { transform: translateX(175px) rotate(12deg) scale(.88); }
+.paper { position: absolute; z-index: 4; left: 50%; top: 92px; margin-left: -235px; width: 196px; padding: 14px 14px 22px; background: #fffdf7; font-family: 'JetBrains Mono', monospace; font-size: .62rem; line-height: 1.45; color: #333; box-shadow: 0 20px 40px -12px rgba(0,0,0,.35); transform: rotate(-7deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); overflow: hidden;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%; }
+.feature.ledger:hover .paper { transform: translateX(-24px) rotate(-11deg); }
+.paper h6 { font-size: .7rem; text-align: center; letter-spacing: 1px; margin-bottom: 6px; border-bottom: 1px dashed #bbb; padding-bottom: 6px; }
+.paper .row { display: flex; justify-content: space-between; gap: 6px; }
+.paper .ai { display: block; color: #0f766e; font-weight: 700; margin: 0 0 4px 6px; }
+.paper .ai::before { content: '→ '; }
+.paper .tot { border-top: 1px dashed #bbb; margin-top: 6px; padding-top: 6px; font-weight: 700; }
+.paper::after { content: ''; position: absolute; left: 0; right: 0; top: -20%; height: 18%; background: linear-gradient(transparent, rgba(43,179,163,.28), transparent); opacity: 0; }
+.feature.ledger:hover .paper::after { animation: scan 2.2s ease-in-out infinite; opacity: 1; }
+@keyframes scan { from { top: -20%; } to { top: 100%; } }
+.gallery.ledger-shots .phone { aspect-ratio: 1170 / 2005; }
+
 @media(max-width: 900px) {
   .feature { grid-template-columns: 1fr; }
   .feature .phones { height: 470px; }
@@ -249,6 +274,9 @@ section { padding: 46px 0; }
   .phones .p2 { transform: translateX(-90px) rotate(-9deg) scale(.88); }
   .phones .p3 { transform: translateX(90px) rotate(9deg) scale(.88); }
   .flashcard { right: 10px; }
+  .ledger .phones .p1 { transform: translateX(30px); }
+  .ledger .phones .p3 { transform: translateX(110px) rotate(8deg) scale(.85); }
+  .paper { margin-left: -170px; width: 170px; }
 }
 
 .stretch { color: inherit; text-decoration: none; }
@@ -551,6 +579,42 @@ footer a:hover { text-decoration: underline; }
       </div>
     </div>
   </div>
+
+  <!-- RECEIPT LEDGER -->
+  <div class="feature ledger reveal" data-spot>
+    <div class="feature-text">
+      <div class="feature-head">
+        <div class="feature-icon" aria-hidden="true">🧾</div>
+        <div>
+          <h3><a class="stretch" href="#receipts" data-project="receipts">Receipt Ledger</a></h3>
+          <div class="status"><span class="dot"></span> Self-hosted · in daily household use</div>
+        </div>
+      </div>
+      <p class="feature-tagline">A household spending autopilot: snap a receipt, and Claude turns it into <mark>categorised data.</mark></p>
+      <ul>
+        <li>AI extraction with strict JSON schemas, Pydantic validation and German-receipt prompting (Pfand, weighed goods, “0,25-” discounts)</li>
+        <li>Human-in-the-loop review: nothing reaches the stats until confirmed, and every correction teaches product aliases</li>
+        <li>Money in integer cents, exact discount allocation, duplicate detection; 55 backend tests on real PostgreSQL</li>
+      </ul>
+      <div class="tech">
+        <span class="tag">Claude</span><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Docker</span><span class="tag">Tailscale</span>
+      </div>
+      <div class="feature-cta" aria-hidden="true">Read the case study <i>→</i></div>
+    </div>
+    <div class="phones">
+      <div class="paper" aria-hidden="true">
+        <h6>SAMPLE MARKT</h6>
+        <div class="row"><span>RI.HACKFLEISCH</span><span>4,99</span></div><span class="ai">Minced beef</span>
+        <div class="row"><span>G&amp;G FRISCHKÄS</span><span>1,29</span></div><span class="ai">Cream cheese</span>
+        <div class="row"><span>HERZ.TOMATEN</span><span>2,49</span></div><span class="ai">Tomatoes</span>
+        <div class="row"><span>PREISVORTEIL</span><span>0,25-</span></div><span class="ai">discount</span>
+        <div class="row"><span>PFAND</span><span>0,25</span></div><span class="ai">deposit</span>
+        <div class="row tot"><span>SUMME EUR</span><span>8,77</span></div>
+      </div>
+      <div class="phone p3"><img src="media/receipts/02-categories.jpg" alt="Receipt Ledger spending by category" loading="lazy"></div>
+      <div class="phone p1"><img src="media/receipts/01-overview.jpg" alt="Receipt Ledger monthly overview" loading="lazy"></div>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -641,7 +705,7 @@ footer a:hover { text-decoration: underline; }
       <span class="skill">Docker</span><span class="skill">Caddy</span><span class="skill">EAS Build</span><span class="skill">App Store Connect</span><span class="skill">Jest</span><span class="skill">pytest</span><span class="skill">Sentry</span><span class="skill">Git</span><span class="skill">Linux</span>
     </div></div>
     <div class="skill-group reveal"><h4>🤖 AI &amp; Workflow</h4><div class="skills">
-      <span class="skill">AI-assisted coding</span><span class="skill">LLM APIs</span><span class="skill">Google Cloud TTS</span><span class="skill">Python scripting</span><span class="skill">Content pipelines</span>
+      <span class="skill">AI-assisted coding</span><span class="skill">LLM APIs</span><span class="skill">Claude (structured outputs)</span><span class="skill">Human-in-the-loop AI</span><span class="skill">Pydantic</span><span class="skill">Tailscale</span><span class="skill">Google Cloud TTS</span><span class="skill">Python scripting</span><span class="skill">Content pipelines</span>
     </div></div>
   </div>
 </div>
@@ -659,6 +723,7 @@ footer a:hover { text-decoration: underline; }
       <ul>
         <li>Designed, built and launched <strong>Flewi</strong> on iOS, web and Android — backend, mobile app, infrastructure and marketing</li>
         <li>Built <strong>Purrtate</strong>, an offline-first iPhone app, and released it on the App Store with automated EAS builds</li>
+        <li>Built <strong>Receipt Ledger</strong>, a self-hosted tool that uses Claude with validated structured outputs to turn household receipts into spending analytics</li>
       </ul>
     </div>
     <div class="tl-item reveal">
@@ -954,6 +1019,99 @@ const projects = {
     status: 'Live on the App Store'
   },
 
+  receipts: {
+    emoji: '🧾',
+    title: 'Receipt Ledger',
+    badge: '🧾 Household Spending Autopilot · self-hosted',
+    subtitle: 'A self-hosted personal finance tool. It turns photos of everyday receipts — supermarkets, drugstores, IKEA, restaurants, Uber, utility bills — into structured, categorised spending data using Claude, then shows where the household\'s money goes by month, category, product, shop and branch.',
+    banner: 'media/receipts/header.jpg',
+    bannerStyle: 'object-fit:cover;background:#dcefe9',
+    links: [],
+    facts: [
+      ['Problem', 'Spending is scattered across paper receipts, screenshots and PDFs, mostly in German with abbreviations like "G&G Frischkäs". Banking apps only show "EDEKA €23.27", not what was bought.'],
+      ['Who it helps', 'My household: how much goes on groceries, pets, personal care or eating out, what a product costs over time, and which shop is cheapest.'],
+      ['My role', 'Product owner, architect and reviewer. Built with AI pair programming (Claude Code): I set the requirements, designed the data model and AI workflow, and reviewed every change.'],
+      ['Status', 'In daily use with real household receipts, self-hosted on a private network. Private repository.']
+    ],
+    highlights: [
+      { n: '0', l: 'receipts reach the stats unreviewed' },
+      { n: '55', l: 'backend tests on real PostgreSQL' },
+      { n: '2', l: 'swappable AI backends (Claude CLI or API)' }
+    ],
+    galleryClass: 'ledger-shots',
+    gallery: [
+      { src: 'media/receipts/01-overview.jpg', t: 'Monthly overview', c: 'Total paid, deposits and change vs. last month.' },
+      { src: 'media/receipts/02-categories.jpg', t: 'By category', c: 'After all discounts, with drill-down to receipt lines.' }
+    ],
+    content: `
+      <div class="detail-section">
+        <h3>What it does</h3>
+        <ul>
+          <li><strong>Capture:</strong> phone photos (iPhone HEIC converted automatically), screenshots, PDFs, multi-page receipts, or a batch of different receipts at once. Manual entry too.</li>
+          <li><strong>AI extraction:</strong> Claude returns merchant, branch address (only if printed), date and time, and every line with quantity, weight or pack size, unit price, discounts, deposits (Pfand), fees and tips, plus a suggested category.</li>
+          <li><strong>Multi-receipt splitting:</strong> if one upload holds an EDEKA and a dm receipt, the AI groups the files and the app creates a separate draft for each.</li>
+          <li><strong>Human-in-the-loop review:</strong> the photo sits next to an editable item table with live totals and checks like "printed total doesn't match items", "possible duplicate" or "low-confidence line".</li>
+          <li><strong>Learning normalisation:</strong> cryptic text maps to canonical products ("RI.HACKFLEISCH" → "Minced beef") through per-retailer aliases. Corrections improve future receipts.</li>
+          <li><strong>Analytics:</strong> drill-down from category to subcategory to product to individual purchases, product price history, retailer vs. branch comparisons, g/ml/piece tracking and CSV export.</li>
+          <li><strong>Privacy by design:</strong> once confirmed, the photo is deleted and only the extracted data is kept. A file fingerprint still catches re-uploads as duplicates.</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <h3>Key decisions</h3>
+        <div class="decision">
+          <h4>1 · Structured output, never free text</h4>
+          <p><b>Problem:</b> An LLM reading messy receipts can return malformed, partial or even injected output — and this data ends up in financial totals.</p>
+          <p><b>Decision:</b> The model must return JSON matching a strict schema with typed line kinds (item, deposit, deposit_return, basket_discount, delivery_fee, service_fee, tip, other_fee). The backend validates it again with Pydantic: unknown fields are rejected, amounts must parse, dates must be real.</p>
+          <p><b>Result:</b> Bad output is refused, never saved "best-effort". Domain prompting covers trailing-minus discounts ("0,25-"), "Preisvorteil" lines, weighed goods ("1,158 kg x 1,29 €/kg"), Pfand, net-price invoices with VAT, Uber vs. Uber Eats, and never using the customer's delivery address as the shop's location.</p>
+        </div>
+        <div class="decision">
+          <h4>2 · The AI proposes, a human confirms</h4>
+          <p><b>Problem:</b> Even good extraction gets some lines wrong, and wrong data silently skews every statistic.</p>
+          <p><b>Decision:</b> Every receipt stays a draft until reviewed. Low-confidence lines are flagged, and every correction is written back to the alias table.</p>
+          <p><b>Result:</b> Statistics only contain confirmed data, and the system needs fewer corrections over time.</p>
+        </div>
+        <div class="decision">
+          <h4>3 · Correct to the cent</h4>
+          <p><b>Problem:</b> Floats, German number formats and receipt-wide discounts make totals drift.</p>
+          <p><b>Decision:</b> All money is integer cents; the parser handles "1.234,56", "0,25-" and "€ 4,99". Receipt-wide discounts are allocated exactly once across eligible items with the largest-remainder method. Deposits, fees and tips are tracked apart from products, and accepted rounding differences go into an explicit "unallocated adjustment".</p>
+          <p><b>Result:</b> Item-level stats reflect what was actually paid, and totals still reconcile to the cent. Duplicates are caught on two levels: identical files (SHA-256) and identical purchases (retailer, date, total).</p>
+        </div>
+        <div class="decision">
+          <h4>4 · A replaceable AI provider</h4>
+          <p><b>Problem:</b> Per-call API costs add up for a personal tool, and tests shouldn't depend on a live model.</p>
+          <p><b>Decision:</b> Extraction sits behind an interface with two backends: the Claude Code CLI on a Claude subscription (the API key is deliberately kept out of the subprocess), or the Anthropic API. Tests use a fake provider.</p>
+          <p><b>Result:</b> No per-call cost in daily use, and no simulated AI in production paths.</p>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h3>Architecture &amp; operations</h3>
+        <div class="loop" aria-label="Architecture">
+          <span>Phone / laptop</span><span>Tailscale (HTTPS)</span><span>nginx · React SPA</span><span>FastAPI</span><span>Claude · PostgreSQL</span>
+        </div>
+        <ul>
+          <li><strong>Backend:</strong> Python 3.12, FastAPI, SQLAlchemy 2, Alembic migrations, Pydantic v2, Pillow + pillow-heif.</li>
+          <li><strong>Frontend:</strong> React 18, TypeScript, Vite, plain CSS with light and dark themes; side-by-side receipt viewer on desktop, compact layout on mobile.</li>
+          <li><strong>Data model:</strong> households, users, retailers and branches (normalised addresses), canonical products and aliases, a hierarchical category tree, receipts, files and line items.</li>
+          <li><strong>Security:</strong> session cookies with scrypt-hashed passwords, CSRF header check, security headers, every query scoped to the household, registration closed in production, upload type sniffing and size limits.</li>
+          <li><strong>Deployment:</strong> Docker Compose, on a VPS shared with a production product — isolated as its own Compose project with its own network, database and volumes, plus CPU and RAM limits so it can never starve the other service.</li>
+          <li><strong>No public exposure:</strong> reachable only through a private Tailscale network with automatic HTTPS; nothing opened on the public firewall. Schema changes apply on startup via Alembic.</li>
+          <li><strong>Testing:</strong> 55 backend tests against a real PostgreSQL database built from migrations (money parsing, discount allocation, schema validation, splitting, duplicates, HEIC, image purging, statistics), plus Vitest for frontend calculations.</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <h3>What the data showed</h3>
+        <ul>
+          <li><strong>Delivery vs. shopping:</strong> a Knuspr online cart compared against our actual EDEKA and Lidl history saved about €0.50–2.50 per order — and a €2–3 delivery tip wipes that out.</li>
+          <li><strong>A cheaper breakfast:</strong> price-per-protein analysis suggested low-fat quark instead of cottage cheese, saving about €2–4 a week — more than switching to delivery.</li>
+        </ul>
+        <p><strong>Next steps:</strong> price alerts per product, budget targets per category, bank-statement matching, recurring-bill detection, a shopping-list optimiser across shops, automated backups.</p>
+      </div>
+    `,
+    stack: ['Claude', 'Anthropic API', 'Structured outputs', 'Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'Pydantic', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Vitest', 'pytest', 'Docker', 'nginx', 'Tailscale'],
+    type: 'AI Workflow · Full-Stack · Self-hosted',
+    status: 'In daily household use'
+  },
+
   transcendence: {
     emoji: '🎮',
     title: 'ft_transcendence',
@@ -1198,7 +1356,7 @@ function renderProject(id) {
     ? `<div class="hl-row">${p.highlights.map(h => `<div class="hl"><b>${h.n}</b><span>${h.l}</span></div>`).join('')}</div>` : '';
 
   document.getElementById('proj-gallery').innerHTML = p.gallery
-    ? `<div class="gallery">${p.gallery.map(g => `<figure class="shot"><div class="phone"><img src="${g.src}" alt="${p.title}: ${g.t}" loading="lazy"></div><figcaption><b>${g.t}</b>${g.c}</figcaption></figure>`).join('')}</div>` : '';
+    ? `<div class="gallery ${p.galleryClass || ''}">${p.gallery.map(g => `<figure class="shot"><div class="phone"><img src="${g.src}" alt="${p.title}: ${g.t}" loading="lazy"></div><figcaption><b>${g.t}</b>${g.c}</figcaption></figure>`).join('')}</div>` : '';
 
   document.getElementById('proj-content').innerHTML = p.content;
 
@@ -1226,7 +1384,7 @@ function renderHome(scrollTo) {
 
 let lastHomeSection = null;
 function showProject(id) {
-  lastHomeSection = ['flewi', 'purrtate'].includes(id) ? 'apps' : 'projects';
+  lastHomeSection = ['flewi', 'purrtate', 'receipts'].includes(id) ? 'apps' : 'projects';
   history.pushState({ project: id }, '', '#' + id);
   renderProject(id);
 }
