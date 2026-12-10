@@ -263,6 +263,28 @@ section { padding: 46px 0; }
 @keyframes scan { from { top: -20%; } to { top: 100%; } }
 .gallery.ledger-shots .phone { aspect-ratio: 1170 / 2005; }
 
+/* Furtelia */
+.feature.furt { background: #1d2a30; color: #f1ebe0; border: 1px solid #2c3b42; }
+.furt .feature-text h3 { font-family: 'Fraunces', serif; font-weight: 800; letter-spacing: -1px; color: #f1ebe0; }
+.furt .feature-text h3 a { color: inherit; }
+.furt .feature-text li, .furt .feature-tagline { color: #d9d2c5; }
+.furt .feature-tagline mark { background: #e0a15a; color: #1d2a30; padding: 0 6px; border-radius: 4px; }
+.furt .status { color: #d9d2c5; background: rgba(255,255,255,.1); }
+.furt .tag { background: rgba(255,255,255,.08); color: #f1ebe0; border-color: rgba(255,255,255,.15); }
+.furt .feature-cta { color: #e0a15a; }
+.furt .phone { aspect-ratio: 1170 / 2532; border-color: #0f1518; background: #0f1518; }
+.furt .phones::before { content: ''; position: absolute; width: 360px; height: 360px; border-radius: 50%; left: 50%; top: 50%; margin: -180px 0 0 -180px; background: radial-gradient(circle, rgba(224,161,90,.35) 0%, transparent 70%); }
+.gallery.furt-shots .phone { aspect-ratio: 1170 / 2532; }
+.sensor-chip { position: absolute; z-index: 6; left: 22px; bottom: 30px; display: flex; align-items: center; gap: 10px; background: rgba(15,21,24,.92); color: #f1ebe0; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 10px 14px; font-size: .78rem; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.sensor-chip .mag { display: flex; gap: 4px; }
+.sensor-chip .mag i { width: 14px; height: 26px; border-radius: 3px; background: #e8e2d6; transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
+.sensor-chip .st { min-width: 92px; }
+.sensor-chip .st .open { display: none; color: #e0a15a; }
+.sensor-chip .st .closed { color: #7fc29a; }
+.feature.furt:hover .sensor-chip .mag i:last-child { transform: translateX(14px) rotate(14deg); }
+.feature.furt:hover .sensor-chip .st .open { display: inline; }
+.feature.furt:hover .sensor-chip .st .closed { display: none; }
+
 @media(max-width: 900px) {
   .feature { grid-template-columns: 1fr; }
   .feature .phones { height: 470px; }
@@ -615,6 +637,38 @@ footer a:hover { text-decoration: underline; }
       <div class="phone p1"><img src="media/receipts/01-overview.jpg" alt="Receipt Ledger monthly overview" loading="lazy"></div>
     </div>
   </div>
+
+  <!-- FURTELIA -->
+  <div class="feature furt reveal" data-spot>
+    <div class="feature-text">
+      <div class="feature-head">
+        <img class="feature-icon" src="media/furtelia/icon.png" alt="Furtelia icon">
+        <div>
+          <h3><a class="stretch" href="#furtelia" data-project="furtelia">Furtelia</a></h3>
+          <div class="status"><span class="dot"></span> Personal project · in use at home</div>
+        </div>
+      </div>
+      <p class="feature-tagline">Before leaving the house: are all windows <mark>really closed?</mark> Tilted counts as open, so the cat stays in.</p>
+      <ul>
+        <li>iPhone app plus off-the-shelf Bluetooth window sensors and a Wi-Fi hub, sourced from a Chinese manufacturer</li>
+        <li>Reverse-engineered the sensor and hub formats from real hardware; one shared test-vector suite keeps the TypeScript and Python parsers identical</li>
+        <li>Honest status rules: never "closed" from stale, unknown or Bluetooth-off data; 279 app and 99 backend tests</li>
+      </ul>
+      <div class="tech">
+        <span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span><span class="tag">Bluetooth LE</span><span class="tag">MQTT</span><span class="tag">FastAPI</span><span class="tag">Mosquitto</span>
+      </div>
+      <div class="feature-cta" aria-hidden="true">Read the case study <i>→</i></div>
+    </div>
+    <div class="phones">
+      <div class="phone p2"><img src="media/furtelia/02-windows-open.jpg" alt="Furtelia windows list with two open windows" loading="lazy"></div>
+      <div class="phone p3"><img src="media/furtelia/03-home-closed.jpg" alt="Furtelia home: every window is closed" loading="lazy"></div>
+      <div class="phone p1"><img src="media/furtelia/01-home-open.jpg" alt="Furtelia home: two windows are open" loading="lazy"></div>
+      <div class="sensor-chip" aria-hidden="true">
+        <span class="mag"><i></i><i></i></span>
+        <span class="st">Bedroom: <span class="closed">closed ✓</span><span class="open">tilted ⚠</span></span>
+      </div>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -723,6 +777,7 @@ footer a:hover { text-decoration: underline; }
       <ul>
         <li>Designed, built and launched <strong>Flewi</strong> on iOS, web and Android — backend, mobile app, infrastructure and marketing</li>
         <li>Built <strong>Purrtate</strong>, an offline-first iPhone app, and released it on the App Store with automated EAS builds</li>
+        <li>Built <strong>Furtelia</strong>, a window-sensor app for our home: sourced Bluetooth sensors and a Wi-Fi hub from a Chinese manufacturer, decoded their formats on real hardware and run the hub through a self-hosted MQTT broker</li>
         <li>Built <strong>Receipt Ledger</strong>, a self-hosted tool that uses Claude with validated structured outputs to turn household receipts into spending analytics</li>
       </ul>
     </div>
@@ -1112,6 +1167,101 @@ const projects = {
     status: 'In daily household use'
   },
 
+  furtelia: {
+    emoji: '🪟',
+    title: 'Furtelia',
+    badge: '🐈 Window sensors for cat owners · personal project',
+    subtitle: 'An iPhone app with Bluetooth window sensors and a small Wi-Fi hub. It answers one question before you leave home: is every window closed, not just shut but also not tilted? A tilted window is the classic way a cat gets stuck or falls. Built for our own home and in daily use by my partner and me.',
+    banner: 'media/furtelia/header.jpg',
+    bannerStyle: 'object-fit:cover;object-position:50% 8%;background:#ece3d2',
+    links: [],
+    facts: [
+      ['Problem', 'Leaving home with a window tilted is easy to miss and dangerous for a cat. Smart-home kits exist, but they need an ecosystem, an account and a lot of setup for one simple question.'],
+      ['Who it helps', 'Our household: two phones, one hub, one honest answer on the home screen. Designed so it could become a product for other cat owners later.'],
+      ['My role', 'Product owner, architect and hardware sourcing. Built with AI pair programming (Claude Code): I set the requirements, handled the supplier, tested every step on real hardware and reviewed every change.'],
+      ['Status', 'Running at home with two sensors and one hub, installed on two iPhones through internal distribution (not on the App Store). Private repository.']
+    ],
+    highlights: [
+      { n: '13', l: 'technical questions sent to the hardware supplier' },
+      { n: '2', l: 'languages kept in sync by shared test vectors (TS + Python)' },
+      { n: '279 + 99', l: 'app and backend tests' },
+      { n: '0', l: 'times "closed" is shown from stale or unknown data' }
+    ],
+    galleryClass: 'furt-shots',
+    gallery: [
+      { src: 'media/furtelia/01-home-open.jpg', t: 'Something is open', c: 'Home names the open windows; the scene shows the window open.' },
+      { src: 'media/furtelia/02-windows-open.jpg', t: 'Windows, open', c: 'Every window with its state and when it last reported.' },
+      { src: 'media/furtelia/03-home-closed.jpg', t: 'Safe to leave', c: 'Only when every window reported "closed" just now.' },
+      { src: 'media/furtelia/04-windows-closed.jpg', t: 'Windows, closed', c: 'Status is icon plus text, never colour only.' }
+    ],
+    content: `
+      <div class="detail-section">
+        <h3>What it does</h3>
+        <ul>
+          <li><strong>One clear answer:</strong> the home screen says "safe to leave" only when every window reported "closed" within the last two minutes. Otherwise it names the open or tilted window, or says honestly that it could not check.</li>
+          <li><strong>Phone mode:</strong> no account, no server. The phone reads the sensors over Bluetooth while you are at home.</li>
+          <li><strong>Hub mode:</strong> a small USB hub listens all the time and forwards the sensors over Wi-Fi, so the app knows the state from anywhere.</li>
+          <li><strong>Install test:</strong> adding a window walks through close, open, close, tilt, close. If tilting still reads "closed", the sensor is in the wrong place, and the app says so before you rely on it.</li>
+          <li><strong>Reminders:</strong> a warning when you leave home with a window open (geofence), and an evening check.</li>
+          <li><strong>A household without accounts:</strong> a share link carries the window names and the read-only hub login to a second phone.</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <h3>Working with a hardware supplier in China</h3>
+        <ul>
+          <li><strong>Choosing hardware:</strong> compared off-the-shelf Bluetooth window sensors and gateways (KKM, Minew, and BTHome-based sensors) on open data formats, battery life, price and whether the data could stay off the vendor's cloud. Chose the Chinese manufacturer KKM for the S1 sensor and the KG04 USB hub.</li>
+          <li><strong>Written technical questions:</strong> before ordering, I read the manuals and sent 13 precise questions: payload format, heartbeat, re-upload of unchanged data, factory preconfiguration with our server and per-unit credentials, OTA updates, mutual TLS, EU compliance (CE, RoHS, WEEE), volume pricing and white label.</li>
+          <li><strong>Answers and follow-up:</strong> got answers on heartbeat, re-uploads, per-unit preconfiguration and OTA (only from their server, which I logged as a privacy and dependency risk). The payload spec was offered under NDA.</li>
+          <li><strong>Samples:</strong> ordered sample units and treated every supplier statement as "to verify": the real devices then decided the drivers.</li>
+        </ul>
+      </div>
+      <div class="detail-section">
+        <h3>Key decisions</h3>
+        <div class="decision">
+          <h4>1 · Honest status, written as rules</h4>
+          <p><b>Problem:</b> A sensor app that shows "closed" from old data is worse than no app. Bluetooth can be off, the phone can be away, the hub can be silent.</p>
+          <p><b>Decision:</b> All status decisions live in one tested module: every reading carries its source and time, the newest report wins, a late hub cache never overwrites newer data, and stale, unknown or Bluetooth-off data is shown as "last known" in grey, never as current.</p>
+          <p><b>Result:</b> The app sometimes says "I could not check", and that is the point.</p>
+        </div>
+        <div class="decision">
+          <h4>2 · Verify on hardware, keep two parsers identical</h4>
+          <p><b>Problem:</b> The sensor format was only partly documented. The app (TypeScript) and the backend (Python) both need to decode it, and they must never disagree.</p>
+          <p><b>Decision:</b> Every driver change starts with a captured real frame in a shared JSON test-vector file that both Jest and pytest run. Captures showed the open/closed byte is a bit field (0x02 closed, 0x03 open), and that the sensor's extra service data carries the last three bytes of its MAC address, which iOS otherwise hides.</p>
+          <p><b>Result:</b> Phone and hub readings of the same window are matched by MAC, and an unknown value is always "unknown", never "closed".</p>
+        </div>
+        <div class="decision">
+          <h4>3 · When the hub could not talk to free cloud brokers</h4>
+          <p><b>Problem:</b> The hub connected to a free MQTT cloud service with correct credentials but was always refused.</p>
+          <p><b>Decision:</b> Wrote a small TLS listener on the laptop and pointed the hub at it: it showed TLS 1.2 with the right user, but <em>no server name (SNI)</em>. Shared cloud services route customers by SNI, so none of them can work. Moved to an own Mosquitto broker on a small VM with a Let's Encrypt certificate, a write-only user for the hub and a read-only user for the phones.</p>
+          <p><b>Result:</b> The hub publishes over encrypted MQTT; the phones subscribe over secure WebSocket with a minimal MQTT client written for the app.</p>
+        </div>
+        <div class="decision">
+          <h4>4 · Real-world setup problems are product requirements</h4>
+          <p><b>Problem:</b> The hub would not join a common German Wi-Fi 7 router, and the window sash sits higher than the frame, so the sensor and magnet do not line up.</p>
+          <p><b>Decision:</b> Found that the router's 2.4 GHz "mixed n/ax/be" mode blocked the hub (802.11n fixed it), and that sensors must sit at the top of tilt windows, with a spacer under the magnet. Both went into the setup guidance.</p>
+          <p><b>Result:</b> The onboarding explains the router setting and mounting, and the install test catches a badly placed sensor.</p>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h3>Architecture</h3>
+        <div class="loop" aria-label="Architecture">
+          <span>Sensor (BLE)</span><span>Phone, or hub over Wi-Fi</span><span>Mosquitto (MQTT/TLS)</span><span>App: drivers · status rules</span><span>Home screen</span>
+        </div>
+        <ul>
+          <li><strong>App:</strong> React Native with Expo (SDK 58), Expo Router, TypeScript strict, Zustand with MMKV, react-native-ble-plx, a design system with tokens, German and English with a parity test.</li>
+          <li><strong>Sensor layer:</strong> pluggable drivers (KKM KSensor, BTHome) with <code>matches()</code> and <code>parse()</code>; the UI never touches bytes.</li>
+          <li><strong>Hub:</strong> KKM KG04 configured over BLE; gateway code only relabels messages, the sensor driver gives them meaning.</li>
+          <li><strong>Backend:</strong> FastAPI, PostgreSQL and Alembic with per-hub hashed API keys, idempotent rate-limited ingest and late-data handling, ready for a multi-household version.</li>
+          <li><strong>Delivery:</strong> EAS internal builds for two registered iPhones and over-the-air updates for JavaScript fixes.</li>
+        </ul>
+        <p><strong>Next steps:</strong> field-test the leave-home warning, longer hub reconnect tests, more sensor brands through the driver layer.</p>
+      </div>
+    `,
+    stack: ['React Native', 'Expo', 'TypeScript', 'Expo Router', 'Zustand', 'Bluetooth LE', 'MQTT', 'WebSocket', 'Mosquitto', 'Let\'s Encrypt', 'FastAPI', 'PostgreSQL', 'pytest', 'Jest', 'EAS'],
+    type: 'iOS App · Hardware · IoT',
+    status: 'In daily use at home'
+  },
+
   transcendence: {
     emoji: '🎮',
     title: 'ft_transcendence',
@@ -1384,7 +1534,7 @@ function renderHome(scrollTo) {
 
 let lastHomeSection = null;
 function showProject(id) {
-  lastHomeSection = ['flewi', 'purrtate', 'receipts'].includes(id) ? 'apps' : 'projects';
+  lastHomeSection = ['flewi', 'purrtate', 'receipts', 'furtelia'].includes(id) ? 'apps' : 'projects';
   history.pushState({ project: id }, '', '#' + id);
   renderProject(id);
 }
